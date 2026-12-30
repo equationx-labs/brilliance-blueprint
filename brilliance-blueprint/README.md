@@ -4,6 +4,8 @@
 
 A 2027 goal planner that runs inside Claude. It asks a few quick questions about how 2026 went and what you want next, then works backwards from December 2027 to tell you exactly what to do today.
 
+![The Today view: one clear next action, a two-minute version, and a reminder to message a friend](https://raw.githubusercontent.com/equationx-labs/brilliance-blueprint/main/screenshots/today.png)
+
 ## What it does
 
 - **Start your year:** closes out 2026, helps you choose goals, and builds milestones, weekly numbers and your first week.
@@ -13,6 +15,22 @@ A 2027 goal planner that runs inside Claude. It asks a few quick questions about
 - **Your planner page:** a private page with Today, Week, Goals, My 2027, People and Shopping.
 
 Eleven life areas are ready to use: eating well, fitness, sleep, mind, looking good, money, career, creating, relationships, learning, and home and joy. You can add your own. Recommendations are graded by strength of evidence, with links to sources.
+
+## Take a look
+
+**Goals:** every life area in one place, with your progress against today's pace.
+
+![The Goals view with progress bars for fitness and sleep](https://raw.githubusercontent.com/equationx-labs/brilliance-blueprint/main/screenshots/goals.png)
+
+**My 2027:** the year you're building, why it matters, and your milestones in order.
+
+![The My 2027 view with a theme, a vision and four goals](https://raw.githubusercontent.com/equationx-labs/brilliance-blueprint/main/screenshots/my-2027.png)
+
+**Shopping:** one list a week, built from meals you like.
+
+![The Shopping view with a list grouped by aisle](https://raw.githubusercontent.com/equationx-labs/brilliance-blueprint/main/screenshots/shopping.png)
+
+*Screenshots use a made-up person and sample data.*
 
 ## Install
 
@@ -25,9 +43,16 @@ In Claude Code: `/plugin install brilliance-blueprint --marketplace equationx-la
 
 After that you can use it in the Claude app on your phone.
 
-## Free and paid plans
+## What it costs
 
-Automatic good-morning and Sunday messages use Claude's scheduled tasks, which need a paid plan. On a free plan, open your planner each morning and say "Sunday reset" each week.
+**The Brilliance Blueprint is free.** Build with Pratibha doesn't charge for it, sell plans or take any payment.
+
+It runs inside Claude, which is made by Anthropic. Anthropic offers a free Claude plan and paid ones. If you choose a paid Claude plan, you pay Anthropic, not us.
+
+- **On Claude's free plan:** you get the same coaching. Open your planner each morning and say "Sunday reset" to Claude each week. Claude's free usage limits apply.
+- **On a paid Claude plan:** Claude can also start your good-morning and Sunday check-ins automatically, using its scheduled tasks.
+
+See Anthropic's current plans at https://claude.com/pricing
 
 ## Your data
 

@@ -44,4 +44,4 @@ Offer to set up three scheduled tasks and create them if you have a scheduling t
 - Sunday, at a time they choose: "Run my Brilliance Blueprint Sunday reset."
 - 1st of each month: "Run my Brilliance Blueprint monthly review. In January, April, July and October make it the quarterly review."
 
-Put the planner's link in each task's prompt so the run can find it. Scheduled tasks need a paid Claude plan. On a free plan, say so plainly: their week is already filled in on the planner, so they open it each morning and come to you on Sundays. If they connected a calendar, offer to add their sessions as events with a reminder.
+Put the planner's link in each task's prompt so the run can find it. The Blueprint itself is free. Scheduled tasks are a Claude feature that needs one of Anthropic's paid plans, so never describe it as a Blueprint charge or push an upgrade. On Claude's free plan, say so plainly: their week is already filled in on the planner, so they open it each morning and come to you on Sundays. If they connected a calendar, offer to add their sessions as events with a reminder.
