@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>My Brilliance Blueprint</title>
+<meta name="claude:search" content="A private 2027 goal planner with views for today, the week, goals by life area, the whole year, people and shopping. You tick off actions, log progress and record catch-ups. A sun with 52 rays shows each week of the year. Also called a yearly planner, habit tracker or goal tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0815);--ink:light-dark(#2b0a1f,#fff1e2);--soft:light-dark(#6d4d60,#d3b3c2);--band:light-dark(#ffb81c,#4a0f33);--ray:light-dark(#2b0a1f,#ffb81c);--rest:light-dark(#dd9500,#7c3059);--hot:light-dark(#c8064f,#ff6f9f);--onhot:light-dark(#fff,#2b0a1f);--line:light-dark(#ecdde5,#4b2a3e);--tint:light-dark(#fff3d6,#321126)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1;margin:0}h1{font-size:clamp(32px,6vw,50px)}h2{font-size:27px;margin:0 0 14px}h3{font-size:20px}p{margin:6px 0}
+.in{max-width:1080px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+header{background:var(--band);padding-top:calc(24px + env(safe-area-inset-top,0px));overflow:hidden}
+header .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:end}
+header .words{padding-bottom:30px;align-self:center}header svg{display:block;width:100%}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:3}
+nav a{flex:1;max-width:130px;text-align:center;padding:17px 2px;color:var(--soft);text-decoration:none;font-weight:600;font-size:14px}nav a[aria-current]{color:var(--hot);box-shadow:inset 0 3px var(--hot)}
+main{padding-block:30px}section{margin-bottom:40px}
+button,.btn{font:600 16px Figtree,sans-serif;min-height:44px;padding:9px 17px;border-radius:12px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+button.go{background:var(--hot);border-color:var(--hot);color:var(--onhot)}button.plain{border-color:transparent;padding-inline:8px;text-decoration:underline;text-underline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:14px}
+.next{background:var(--tint);border-radius:22px;padding:clamp(20px,4vw,34px)}.next h2{font-size:clamp(26px,4.6vw,38px);margin:4px 0 8px}
+.s{color:var(--soft);font-size:15px}ul,ol{padding-left:21px;margin:8px 0}
+.list{list-style:none;padding:0;margin:0}.list>li{border-top:1px solid var(--line);padding:13px 0;display:flex;gap:13px;align-items:flex-start}.list>li>div{flex:1}
+.list input{width:26px;height:26px;accent-color:var(--hot);margin:0;flex:none}.done{opacity:.6;text-decoration:line-through}
+.bar{height:12px;border-radius:9px;background:var(--line);position:relative;margin:10px 0 5px}.bar i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--hot)}.bar b{position:absolute;top:-4px;height:20px;width:3px;background:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 34px}
+summary{cursor:pointer;font-weight:600;padding:9px 0}.note{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 18px;margin-bottom:26px}.note button{color:inherit;border-color:currentColor}
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(480px,calc(100vw - 28px));padding:24px}dialog::backdrop{background:#2b0a1fa8}
+label{display:block;font-weight:600;margin:13px 0 4px}dialog input,dialog select,dialog textarea{font:16px Figtree,sans-serif;width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink)}
+a{color:var(--hot)}@media(max-width:620px){header .in{grid-template-columns:1fr;gap:0}header .words{padding-bottom:12px}header svg{max-width:350px;margin:auto}nav a{font-size:13px}}
+</style></head><body>
+<header><div class="in"><div class="words"><h1 id="hi">My 2027</h1><p id="sub">Opening your planner…</p></div>
+<svg id="sun" viewBox="0 14 400 200" role="img" aria-label="Your year as a sun with 52 rays"></svg></div></header>
+<main class="in" id="main"></main>
+<nav id="nav" aria-label="Planner views"></nav><dialog id="dlg"></dialog>
+<!-- Used only when the database is unavailable: Claude may place {"goals":{"id":{...}},"days":{...}} here. Write each < as \u003c -->
+<script type="application/json" id="seed">{}</script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),arr=x=>Array.isArray(x)?x:[];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)},add=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
+const nice=(s,o={weekday:'short',day:'numeric',month:'short'})=>/^\d{4}-\d\d-\d\d$/.test(s||'')?day(s).toLocaleDateString(undefined,o):esc(s||''),today=()=>iso(new Date());
+const monday=s=>add(s,-((day(s).getDay()+6)%7)),web=u=>/^https:\/\//.test(u||'');
+const DOM=[['nutrition','Eating well and weight'],['fitness','Fitness and strength'],['sleep-energy','Sleep and energy'],['mind','Mind and focus'],['looks','Looking and feeling good'],['money','Money'],['career','Career and business'],['creator','Creating and social media'],['relationships','Relationships'],['learning','Learning'],['life','Home, joy and giving']];
+const VIEWS=[['today','Today'],['week','Week'],['goals','Goals'],['year','My 2027'],['people','People'],['shop','Shopping']];
+const COLS=['planner','goals','days','checks','weeks','people','entries','reviews','lists','listchecks'],S={};COLS.forEach(c=>S[c]={});
+let db=null,ready=false,problem='',timer=null,left=0,form=null;
+const KEY='brilliance-2027',local=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
+const queue={};
+function save(col,id,data){
+  S[col][id]=data;draw();
+  if(!db){try{const l=local();(l[col]??={})[id]=data;localStorage.setItem(KEY,JSON.stringify(l))}catch{problem='This browser could not save that. Tell Claude what you did instead.';draw()}return}
+  const k=col+'/'+id;queue[k]=(queue[k]||Promise.resolve()).then(()=>db.doc(k).set(data)).then(()=>{if(problem){problem='';draw()}}).catch(()=>{problem='Your last change did not save. Check your connection and try it again.';draw()});
+}
+const view=()=>VIEWS.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):'today';
+const mark=(d,id)=>S.checks[d]?.marks?.[id],won=m=>m==='done'||m==='tiny';
+function setMark(d,id,m,reason){const c=S.checks[d]||{},marks={...c.marks},reasons={...c.reasons};if(m)marks[id]=m;else delete marks[id];if(reason)reasons[id]=reason;else delete reasons[id];save('checks',d,{...c,date:d,marks,reasons})}
+// Two planned days missed in a row for a goal: show the small version first.
+function shrink(a,d){if(S.checks[d]?.energy==='low')return true;const past=Object.keys(S.days).filter(k=>k<d&&arr(S.days[k].actions).some(x=>x.goalId===a.goalId)).sort().slice(-2);return !!a.goalId&&past.length===2&&past.every(k=>arr(S.days[k].actions).filter(x=>x.goalId===a.goalId).every(x=>!won(mark(k,x.id))))}
+function sun(){
+  const now=today(),wk=d=>Math.min(51,Math.floor((day(d)-new Date(2027,0,1))/864e5/7+.001)),t=Array(52).fill(0),w=Array(52).fill(0);
+  for(const d in S.days)if(d>='2027-01-01'&&d<='2027-12-31')for(const a of arr(S.days[d].actions)){t[wk(d)]++;if(won(mark(d,a.id)))w[wk(d)]++}
+  const cur=now<'2027'?-1:now>'2027-12-31'?52:wk(now);let h='';
+  for(let i=0;i<52;i++){const r=Math.PI*(1-(i+.5)/52),f=t[i]?w[i]/t[i]:0,L=i>cur?136:136+f*56,c=Math.cos(r),s=Math.sin(r);
+    h+=`<line x1="${200+104*c}" y1="${212-104*s}" x2="${200+Math.max(L,i===cur?150:136)*c}" y2="${212-Math.max(L,i===cur?150:136)*s}" stroke="var(${i===cur?'--hot':f?'--ray':'--rest'})" stroke-width="5" stroke-linecap="round"><title>Week ${i+1}: ${w[i]} of ${t[i]} actions</title></line>`}
+  const n=w.reduce((a,b)=>a+b,0);
+  $('sun').innerHTML=h+`<path d="M108 214a92 92 0 0 1 184 0z" fill="var(--hot)"/><text x="200" y="178" text-anchor="middle" fill="var(--onhot)" font-family="Gabarito" font-weight="700" font-size="42">${n}</text><text x="200" y="201" text-anchor="middle" fill="var(--onhot)" font-family="Figtree" font-size="14">${n===1?'action':'actions'} done</text>`;
+}
+const copyBtn=(t,l='Copy message for Claude')=>`<button data-copy="${esc(t)}">${esc(l)}</button>`;
+const empty=(h,p,t)=>`<div class="next"><h2>${h}</h2><p>${p}</p><div class="row">${copyBtn(t)}</div></div>`;
+const why=a=>a.why?`<p class="s">${esc(a.why)}</p>`:'';
+const V={
+today(){
+  const d=today(),D=S.days[d];
+  if(!Object.keys(S.goals).length)return empty('Your year starts with one chat','Claude will ask a few quick questions, then build your goals, milestones and first week here.','Start my Brilliance Blueprint');
+  if(!D){const first=Object.keys(S.days).filter(k=>k>d).sort()[0];if(first&&!Object.keys(S.days).some(k=>k<d))return `<div class="next"><h2>You begin ${nice(first,{weekday:'long',day:'numeric',month:'long'})}</h2><p>Everything is planned. Look over your week and set out what you need.</p><div class="row"><a class="btn" href="#week">See my first week</a></div></div>`;return empty('Today needs a plan','Send Claude a good morning and your actions will appear here.','Good morning')}
+  const A=arr(D.actions),open=A.filter(a=>!mark(d,a.id)),a=open[0],low=S.checks[d]?.energy==='low';let h='';
+  if(a){const sm=shrink(a,d);h+=`<section class="next"><p class="s">${esc([a.time,a.cue].filter(Boolean).join(' · '))}</p><h2>${esc(sm&&a.tiny?a.tiny:a.do)}</h2>${sm&&a.tiny?`<p>This is today’s small version. The full one is: ${esc(a.do)}</p>`:arr(a.steps).length?`<ol>${a.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}${why(a)}
+  <div class="row"><button class="go" data-m="${sm&&a.tiny?'tiny':'done'}" data-id="${esc(a.id)}">Done</button>${a.tiny&&!sm?`<button data-m="tiny" data-id="${esc(a.id)}">I did the small version</button>`:''}<button data-t="1">${timer?`<span id="clock"></span>`:'Start with 2 minutes'}</button>${web(a.link)?`<a class="btn" href="${esc(a.link)}" target="_blank" rel="noopener">Open link</a>`:''}<button class="plain" data-skip="${esc(a.id)}">Not today</button></div>${a.tiny&&!sm?`<p class="s">Small version: ${esc(a.tiny)}</p>`:''}</section>`}
+  else h+=`<section class="next"><h2>${A.length?'That’s today done':'Nothing planned today'}</h2><p>${A.length?`${A.filter(x=>won(mark(d,x.id))).length} of ${A.length} actions completed. Go and enjoy the rest of your day.`:'Rest is part of the plan.'}</p></section>`;
+  const n=D.nudge;if(n?.text)h+=`<section><h2>${esc(n.title||'Someone to message')}</h2><p>${esc(n.reason)}</p><p>“${esc(n.text)}”</p><div class="row">${copyBtn(n.text,'Copy text')}</div></section>`;
+  if(A.length)h+=`<section><h2>All of today</h2><ul class="list">${A.map(x=>{const m=mark(d,x.id);return `<li><input type="checkbox" id="c-${esc(x.id)}" data-tick="${esc(x.id)}" ${won(m)?'checked':''}><div><label for="c-${esc(x.id)}" style="margin:0" class="${won(m)?'done':''}">${esc(low&&x.tiny?x.tiny:x.do)}</label><span class="s">${esc([x.time,x.cue,m==='tiny'?'small version done':m==='skip'?'skipped':''].filter(Boolean).join(' · '))}</span></div>${m==='skip'?`<button class="plain" data-undo="${esc(x.id)}">Undo</button>`:''}</li>`}).join('')}</ul><div class="row"><button data-low="1" aria-pressed="${low}">Low-energy day</button><span class="s">Swaps everything for its small version. It still counts.</span></div></section>`;
+  if(arr(D.tonight).length)h+=`<section><h2>Set up tonight</h2><ul>${D.tonight.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`;
+  return h},
+week(){
+  const now=today(),keys=Object.keys(S.days).sort();let m=monday(now);if(!keys.some(k=>k>=m&&k<=add(m,6)&&k>=now)){const f=keys.find(k=>k>now);if(f)m=monday(f)}
+  const W=S.weeks[m]||{};let h=`<section><h2>Week of ${nice(m,{day:'numeric',month:'long'})}</h2>${W.focus?`<p>${esc(W.focus)}</p>`:''}${arr(W.outcomes).length?`<ul>${W.outcomes.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}</section><section class="grid">`;
+  for(let i=0;i<7;i++){const d=add(m,i),A=arr(S.days[d]?.actions);h+=`<div><h3>${nice(d)}${d===now?' (today)':''}</h3>${A.length?`<ul>${A.map(a=>`<li class="${won(mark(d,a.id))?'done':''}">${a.time?esc(a.time)+' ':''}${esc(a.do)}</li>`).join('')}</ul>`:'<p class="s">Nothing planned</p>'}</div>`}
+  h+='</section>';const past=Object.keys(S.weeks).filter(k=>S.weeks[k].recap).sort().reverse();
+  if(past.length)h+=`<section><h2>Sunday recaps</h2>${past.map((k,i)=>`<details ${i?'':'open'}><summary>Week of ${nice(k)}</summary><p>${esc(S.weeks[k].recap)}</p></details>`).join('')}</section>`;
+  return h+`<div class="row">${copyBtn('Sunday reset','Copy “Sunday reset” for Claude')}</div>`},
+goals(){
+  const G=Object.entries(S.goals).filter(([,g])=>g.status!=='dropped');
+  return `<div class="row" style="margin:0 0 26px"><button class="go" data-form="goal">Add a goal</button></div>`+[...DOM,...[...new Set(G.map(([,g])=>g.domain))].filter(x=>x&&!DOM.some(d=>d[0]===x)).map(x=>[x,x])].map(([id,name])=>{
+    const L=G.filter(([,g])=>g.domain===id);return `<section><h2>${esc(name)}</h2>${L.length?`<div class="grid">${L.map(goalCard).join('')}</div>`:`<p class="s">No goal here yet. <button class="plain" data-form="goal" data-dom="${esc(id)}">Add one</button></p>`}</section>`}).join('')},
+year(){
+  const P=S.planner.profile||{},G=Object.values(S.goals).filter(g=>g.status==='active'),R=Object.entries(S.reviews).sort((a,b)=>b[0].localeCompare(a[0]));
+  const ms=G.flatMap(g=>arr(g.milestones).map(m=>({...m,g:g.title}))).filter(m=>m.by).sort((a,b)=>a.by.localeCompare(b.by));
+  return `<section class="next"><h2>${esc(P.theme||'The year I am building')}</h2><p>${esc(P.vision||'Your picture of December 2027 will appear here after your first chat with Claude.')}</p></section>
+  ${G.length?`<section><h2>What I’m working towards</h2><ul class="list">${G.map(g=>`<li><div><h3>${esc(g.title)}</h3><p class="s">${esc(g.why)}</p></div></li>`).join('')}</ul></section>`:''}
+  ${ms.length?`<section><h2>Milestones in order</h2><ul class="list">${ms.map(m=>`<li><b style="width:92px">${nice(m.by,{day:'numeric',month:'short'})}</b><div class="${m.done?'done':''}">${esc(m.title)}<br><span class="s">${esc(m.g)}</span></div></li>`).join('')}</ul></section>`:''}
+  ${arr(P.lessons).length?`<section><h2>What 2026 taught me</h2><ul>${P.lessons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}
+  ${R.length?`<section><h2>Reviews</h2>${R.map(([,r])=>`<details><summary>${esc(r.title)}</summary><p>${esc(r.summary)}</p>${arr(r.changes).length?`<ul>${r.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</details>`).join('')}</section>`:''}`},
+people(){
+  const L=Object.entries(S.people).sort((a,b)=>(a[1].next||'9').localeCompare(b[1].next||'9')),now=today();
+  return `<section><h2>People who matter</h2><p>Note a catch-up in ten seconds. You’ll be reminded when it’s time to say hello again.</p><div class="row"><button class="go" data-form="person">Log a catch-up</button></div></section>${L.length?`<ul class="list">${L.map(([id,p])=>`<li><div><h3>${esc(p.name)}</h3><p>${p.last?`Last: ${nice(p.last)}. `:''}${esc(p.how)}</p>${p.detail?`<p class="s">Ask about: ${esc(p.detail)}</p>`:''}<p><b>${p.next?(p.next<=now?'Good time to say hello':'Say hello around '+nice(p.next)):''}</b></p>${p.next<=now&&p.draft?`<p>“${esc(p.draft)}”</p>${copyBtn(p.draft,'Copy text')}`:''}</div><button class="plain" data-form="person" data-pid="${esc(id)}">Update</button></li>`).join('')}</ul>`:''}`},
+shop(){
+  const now=monday(today()),k=Object.keys(S.lists).filter(x=>x>=now).sort()[0]||Object.keys(S.lists).sort().pop(),L=S.lists[k];
+  if(!L)return empty('Your shopping list will land here','Once you have a food goal, Claude plans meals you like and turns them into one list each week.','Plan my meals and shopping list for this week');
+  const T=S.listchecks[k]?.items||{},all=arr(L.aisles).flatMap(a=>arr(a.items).map(i=>[i.qty,i.name].filter(Boolean).join(' ')));
+  return `<section><h2>Shopping for the week of ${nice(k,{day:'numeric',month:'long'})}</h2><div class="row">${copyBtn(all.join('\n'),'Copy whole list')}${web(L.cartUrl)?`<a class="btn" href="${esc(L.cartUrl)}" target="_blank" rel="noopener">Open my cart</a>`:''}</div></section><section class="grid">${arr(L.aisles).map((a,x)=>`<div><h3>${esc(a.name)}</h3><ul class="list">${arr(a.items).map((i,y)=>{const n=x+'-'+y;return `<li><input type="checkbox" id="s${n}" data-buy="${n}" data-list="${esc(k)}" ${T[n]?'checked':''}><label for="s${n}" style="margin:0;font-weight:400" class="${T[n]?'done':''}">${esc([i.qty,i.name].filter(Boolean).join(' '))}</label></li>`}).join('')}</ul></div>`).join('')}</section>${arr(L.meals).length?`<section><h2>Meals</h2><ul class="list">${L.meals.map(m=>`<li><b style="width:92px">${esc(m.day)}</b><div>${esc(m.plan)}</div></li>`).join('')}</ul></section>`:''}`}
+};
+function current(id,g){const e=Object.values(S.entries).filter(x=>x.goalId===id).sort((a,b)=>(a.date+(a.at||'')).localeCompare(b.date+(b.at||''))).pop();return e?e.value:g.current??g.start}
+function goalCard([id,g]){
+  const c=current(id,g),num=[g.start,g.target,c].every(x=>typeof x==='number')&&g.target!==g.start,cl=x=>Math.max(0,Math.min(100,x*100)),p=num?cl((c-g.start)/(g.target-g.start)):0,a=day(g.startDate||'2027-01-01'),b=day(g.targetDate||'2027-12-31'),pace=cl((Date.now()-a)/(b-a)),nx=arr(g.milestones).find(m=>!m.done);
+  return `<div><h3>${esc(g.title)}</h3><p>${esc(g.why)}</p>${num?`<div class="bar"><i style="width:${p}%"></i><b style="left:${Math.min(pace,99)}%"></b></div><p class="s">${esc(c)} now, aiming for ${esc(g.target)} ${esc(g.unit)}. The dark line is today’s pace.</p>`:`<p class="s">${esc(g.measure)}</p>`}${g.status==='paused'?'<p><b>Paused</b></p>':g.needsPlan?'<p><b>Waiting for Claude to plan this</b></p>':nx?`<p><b>Next:</b> ${esc(nx.title)}${nx.by?`, by ${nice(nx.by,{day:'numeric',month:'short'})}`:''}</p>`:''}
+  <details><summary>Plan and evidence</summary>${arr(g.milestones).length?`<ul>${g.milestones.map(m=>`<li class="${m.done?'done':''}">${nice(m.by,{day:'numeric',month:'short'})}: ${esc(m.title)}</li>`).join('')}</ul>`:''}${arr(g.ifthen).map(x=>`<p><b>If</b> ${esc(x.if)}, <b>then</b> ${esc(x.then)}.</p>`).join('')}${arr(g.evidence).map(e=>`<p class="s">${esc(e.claim)} ${e.grade?`(${esc(e.grade)} evidence)`:''} ${web(e.url)?`<a href="${esc(e.url)}" target="_blank" rel="noopener">Source</a>`:''}</p>`).join('')}</details>
+  <div class="row">${typeof g.target==='number'?`<button data-form="entry" data-gid="${esc(id)}">Log progress</button>`:''}<button class="plain" data-form="goal" data-gid="${esc(id)}">Edit</button></div></div>`}
+function clock(){const c=$('clock');if(c)c.textContent=left>0?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} left`:'2 minutes done. Keep going?'}
+function draw(){
+  const v=view(),P=S.planner.profile||{},h=new Date().getHours(),T=S.days[today()];
+  $('nav').innerHTML=VIEWS.map(([i,n])=>`<a href="#${i}" ${i===v?'aria-current="page"':''}>${n}</a>`).join('');
+  $('hi').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(P.name?', '+P.name:'');
+  $('sub').textContent=ready?(T?.focus||P.theme||'You do the doing. The planning is handled.'):'Opening your planner…';sun();
+  if(!ready)return;const at=document.activeElement?.id,w=Object.values(S.goals).filter(g=>g.needsPlan&&g.status!=='dropped').length;
+  $('main').innerHTML=(problem?`<p class="note" role="alert">${esc(problem)}</p>`:'')+(w?`<div class="note">${w===1?'One goal change is':w+' goal changes are'} waiting for a new plan. <div class="row">${copyBtn('Update my Brilliance Blueprint')}</div></div>`:'')+V[v]()+(!db?`<p class="s">This copy saves in this browser only. <button class="plain" data-export="1">Copy my progress for Claude</button></p>`:'');clock();if(at&&at!=='dlg'&&document.activeElement===document.body)$(at)?.focus({preventScroll:true})}
+const fld=(id,l,v='',x='')=>`<label for="${id}">${l}</label><input id="${id}" value="${esc(v)}" ${x}>`;
+const opt=(id,l,o,v)=>`<label for="${id}">${l}</label><select id="${id}">${o.map(([a,b])=>`<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`).join('')}</select>`;
+function show(f){form=f;let h='';
+  if(f.k==='goal'){const g=S.goals[f.gid]||{};h=`<h2>${f.gid?'Edit goal':'Add a goal'}</h2>${fld('f-title','What do you want?',g.title,'required')}${opt('f-dom','Life area',[...DOM,...(g.domain&&!DOM.some(d=>d[0]===g.domain)?[[g.domain,g.domain]]:[]),['custom','A new area']],g.domain||f.dom)}${fld('f-new','Name of new area (only if you chose one)')}${fld('f-why','Why does it matter to you?',g.why)}${fld('f-measure','How will you know you did it?',g.measure)}${f.gid?opt('f-status','Status',[['active','Active'],['paused','Paused'],['dropped','Let it go']],g.status):''}`}
+  if(f.k==='entry')h=`<h2>Log progress</h2><p>${esc(S.goals[f.gid].title)}</p>${fld('f-val','Number today ('+esc(S.goals[f.gid].unit||'')+')','','type="number" step="any" inputmode="decimal" required')}`;
+  if(f.k==='person'){const p=S.people[f.pid]||{};h=`<h2>Log a catch-up</h2>${fld('f-name','Who?',p.name,'required')}${fld('f-last','When?',today(),'type="date" required')}${fld('f-how','How did it go?','','placeholder="Drinks. Loved it."')}${fld('f-detail','One thing to ask about next time',p.detail)}${opt('f-gap','Remind me in',[['14','2 weeks'],['30','A month'],['60','2 months'],['90','3 months']],String(p.gap||30))}`}
+  if(f.k==='skip')h=`<h2>What got in the way?</h2><p>No judgement. This helps Claude fix the plan.</p><div class="row">${['No time','Too tired','Forgot','Didn’t feel like it','Unwell','Something blocked me'].map(r=>`<button type="button" data-why="${r}">${r}</button>`).join('')}</div>`;
+  $('dlg').innerHTML=`<form id="f">${h}<div class="row">${f.k==='skip'?'':'<button class="go">Save</button>'}<button type="button" class="plain" data-close="1">Cancel</button>${f.pid?'<button type="button" class="plain" data-delp="1">Remove person</button>':''}</div></form>`;
+  for(const i in f.v||{})if($(i))$(i).value=f.v[i];if(!$('dlg').open)$('dlg').showModal()}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+$('dlg').addEventListener('close',()=>{form=null});
+$('dlg').addEventListener('submit',e=>{e.preventDefault();const f=form,x=i=>$(i)?.value.trim()||'';
+  if(f.k==='goal'){const o=S.goals[f.gid]||{status:'active',created:today()},dm=x('f-dom')==='custom'?(x('f-new')||'Something new'):x('f-dom'),n={...o,title:x('f-title'),domain:dm,why:x('f-why'),measure:x('f-measure'),status:x('f-status')||'active'};if(!f.gid||['title','measure','status','domain'].some(k=>(n[k]||'')!==(o[k]||'')))n.needsPlan=true;save('goals',f.gid||uid(),n)}
+  if(f.k==='entry')save('entries',uid(),{goalId:f.gid,value:Number(x('f-val')),date:today(),at:new Date().toTimeString().slice(0,8)});
+  if(f.k==='person'){const o=S.people[f.pid]||{},g=Number(x('f-gap'));save('people',f.pid||uid(),{...o,name:x('f-name'),last:x('f-last'),how:x('f-how')||o.how||'',detail:x('f-detail'),gap:g,next:add(x('f-last'),g),draft:`Hi ${x('f-name')}! I was just thinking about our last catch-up. How have you been?`,draftBy:'page'})}
+  $('dlg').close()});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset,d=today();
+  if(s.m)setMark(d,s.id,s.m);if(s.undo)setMark(d,s.undo,null);if(s.skip)show({k:'skip',id:s.skip});if(s.why){setMark(d,form.id,'skip',s.why);$('dlg').close()}
+  if(s.form)show({k:s.form,gid:s.gid,pid:s.pid,dom:s.dom});if(s.close)$('dlg').close();
+  if(s.delp){const id=form.pid;$('dlg').close();delete S.people[id];draw();if(db)db.doc('people/'+id).delete().catch(()=>{problem='That person was not removed. Try again.';draw()});else save('people',id,{gone:true})}
+  if(s.low){const c=S.checks[d]||{};save('checks',d,{...c,date:d,energy:c.energy==='low'?'ok':'low'})}
+  if(s.t){clearInterval(timer);left=120;timer=setInterval(()=>{left--;clock();if(left<=0)clearInterval(timer)},1000);draw()}
+  const t=s.export?'Here is my Brilliance Blueprint progress:\n'+JSON.stringify(Object.fromEntries(['goals','checks','entries','people','listchecks'].map(c=>[c,S[c]]))):s.copy;
+  if(t){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy failed: '+t.slice(0,60)}setTimeout(()=>{b.textContent=o},1800)}});
+document.addEventListener('change',e=>{const s=e.target.dataset;if(s.tick)setMark(today(),s.tick,e.target.checked?'done':null);if(s.buy){const c=S.listchecks[s.list]||{};save('listchecks',s.list,{...c,items:{...c.items,[s.buy]:e.target.checked}})}});
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
+let last=today();setInterval(()=>{if(today()!==last){last=today();draw()}},60000);
+function offline(){let seed={};try{seed=JSON.parse($('seed').textContent)}catch{}const l=local();COLS.forEach(c=>{S[c]={...seed[c],...l[c]};for(const k in S[c])if(S[c][k].gone)delete S[c][k]});ready=true;draw()}
+async function boot(){draw();try{db=window.claude?.use?await claude.use('db'):null}catch{db=null}
+  if(!db)return offline();const got=new Set();
+  const wait=setTimeout(()=>{if(got.size<COLS.length){ready=true;problem='Your planner is taking a while to load, so some things may be missing.';draw()}},10000);
+  COLS.forEach(c=>db.collection(c).onSnapshot(q=>{S[c]=Object.fromEntries(q.docs.map(x=>[x.id,x.data()]));if(!q.metadata.fromCache)got.add(c);if(got.size===COLS.length){clearTimeout(wait);if(!ready||problem.startsWith('Your planner'))problem='';ready=true}draw()},()=>{clearTimeout(wait);ready=true;problem='Your planner could not load everything. Close it and open it again.';draw()}))}
+const start=d=>{boot();if(d?.form&&d.form.k!=='skip')show(d.form)};
+window.claude?.hot?.snapshot?.(()=>({form:form&&{...form,v:Object.fromEntries([...document.querySelectorAll('#f input,#f select')].map(x=>[x.id,x.value]))}}));
+window.claude?.hot?.ready?claude.hot.ready(start):start(window.claude?.hot?.data);
+}</script></body></html>

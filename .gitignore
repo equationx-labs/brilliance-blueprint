@@ -1,0 +1,4 @@
+LAUNCH.md
+*.plugin
+.DS_Store
+.claude/

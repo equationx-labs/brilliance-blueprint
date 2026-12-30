@@ -1,0 +1,12 @@
+{
+  "name": "build-with-pratibha",
+  "owner": { "name": "Build with Pratibha" },
+  "description": "Planners and tools from Build with Pratibha",
+  "plugins": [
+    {
+      "name": "brilliance-blueprint",
+      "source": "./brilliance-blueprint",
+      "description": "A 2027 goal planner that does the planning so you only do the doing."
+    }
+  ]
+}
